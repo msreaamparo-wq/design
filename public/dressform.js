@@ -5,9 +5,14 @@ function mountDressforms(root = document) {
   hosts.forEach(host => { if (!host.dataset.dressformReady) bootDressform(host); });
 }
 mountDressforms();
-const mountObserver = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
-  if (node.nodeType === 1) mountDressforms(node);
-})));
+const mountObserver = new MutationObserver(records => records.forEach(record => {
+  record.addedNodes.forEach(node => { if (node.nodeType === 1) mountDressforms(node); });
+  record.removedNodes.forEach(node => {
+    if (node.nodeType !== 1) return;
+    if (node.matches?.("#dressform, #loginDressform, #workspaceDressform, #designDressform, [data-dressform-preview]")) node.__dressformCleanup?.();
+    node.querySelectorAll?.("#dressform, #loginDressform, #workspaceDressform, #designDressform, [data-dressform-preview]").forEach(host => host.__dressformCleanup?.());
+  });
+}));
 mountObserver.observe(document.documentElement, { childList: true, subtree: true });
 
 async function bootDressform(host) {
@@ -18,7 +23,7 @@ async function bootDressform(host) {
 
   try {
     const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    if (!("WebGLRenderingContext" in window)) throw new Error("WebGL is unavailable");
+    if (!host.isConnected) return;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#512a34");
@@ -42,9 +47,9 @@ async function bootDressform(host) {
 
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "Interactive 3D couture mannequin. Drag to rotate, pinch or Control plus wheel to zoom. Use arrow keys, plus, minus and zero.");
-    canvas.style.touchAction = "pan-y";
+    canvas.setAttribute("role", "application");
+    canvas.setAttribute("aria-label", "Interactive 3D fashion mannequin. Drag to rotate, pinch to zoom, or use the controls and arrow keys.");
+    canvas.style.touchAction = "none";
 
     scene.add(new THREE.HemisphereLight(0xffe9e4, 0x3b2028, 1.65));
     const key = new THREE.DirectionalLight(0xfff0e8, 3.25);
@@ -103,8 +108,11 @@ async function bootDressform(host) {
 
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.32,48), bodyMat);
     neck.position.y = 1.36; mannequin.add(neck);
-    const finial = new THREE.Mesh(new THREE.SphereGeometry(.075,32,24), metal);
-    finial.position.y = 1.63; mannequin.add(finial);
+    const neckRing = new THREE.Mesh(new THREE.TorusGeometry(.145,.018,12,64),metal);
+    neckRing.rotation.x = Math.PI/2; neckRing.position.y = 1.25; mannequin.add(neckRing);
+    // A clean, sculptural head keeps the piece recognisably a mannequin without a distracting face.
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.19,64,48),bodyMat);
+    head.scale.set(.84,1.28,.9); head.position.set(0,1.64,0); head.castShadow = true; mannequin.add(head);
 
     for (const side of [-1, 1]) {
       const curve = new THREE.CatmullRomCurve3([
@@ -181,6 +189,7 @@ async function bootDressform(host) {
     topRail.position.set(0,2.75,-.9); frame.add(topRail);
     scene.add(frame);
 
+    host.parentElement?.querySelectorAll(":scope > .dressform-controls").forEach(node => node.remove());
     const controls = document.createElement("div");
     controls.className = "dressform-controls";
     controls.innerHTML = '<div class="finish-switch" role="group" aria-label="Garment finish"><span>FABRIC</span><button type="button" data-finish="oxblood" aria-pressed="true">Oxblood</button><button type="button" data-finish="ivory" aria-pressed="false">Ivory</button><button type="button" data-finish="rose" aria-pressed="false">Dusty rose</button></div><div class="view-switch" role="group" aria-label="Mannequin view controls"><button type="button" data-view="left" aria-label="Rotate left">←</button><button type="button" data-view="right" aria-label="Rotate right">→</button><button type="button" data-view="in" aria-label="Zoom in">+</button><button type="button" data-view="out" aria-label="Zoom out">−</button><button type="button" data-view="reset" aria-label="Reset view">0</button></div>';
@@ -293,18 +302,27 @@ async function bootDressform(host) {
     const onVisibility = () => document.hidden ? stop() : start();
     document.addEventListener("visibilitychange",onVisibility);
     canvas.addEventListener("webglcontextlost",event => {
-      event.preventDefault(); contextLost=true; stop(); fallback();
+      event.preventDefault(); contextLost=true; stop();
+      host.dataset.webglStatus = "context-lost";
     });
-    canvas.addEventListener("webglcontextrestored",() => { contextLost=false; start(); });
-    window.addEventListener("pagehide",() => {
-      stop(); resizeObserver.disconnect(); intersection.disconnect();
+    canvas.addEventListener("webglcontextrestored",() => {
+      contextLost=false; delete host.dataset.webglStatus; start();
+    });
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true; stop(); resizeObserver.disconnect(); intersection.disconnect();
       document.removeEventListener("visibilitychange",onVisibility);
+      controls.remove();
       scene.traverse(object => {
         if (object.geometry) object.geometry.dispose();
         if (object.material) (Array.isArray(object.material)?object.material:[object.material]).forEach(material=>material.dispose());
       });
-      renderer.dispose(); controls.remove();
-    },{once:true});
+      renderer.dispose();
+      delete host.__dressformCleanup;
+    };
+    host.__dressformCleanup = cleanup;
+    window.addEventListener("pagehide",cleanup,{once:true});
   } catch (error) {
     console.warn("THREADS 3D studio unavailable:",error);
     fallback();

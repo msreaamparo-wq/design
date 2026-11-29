@@ -181,3 +181,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .form-wrap .passkey p{color:#6d5755!important}
 .form-wrap .foot{color:#987e79!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 3D atelier stage — keep the canvas clear, tactile and responsive */
+.hero-art{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#dressform{position:absolute!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;cursor:grab!important;touch-action:none!important}
+#dressform:active{cursor:grabbing!important}
+#dressform canvas{display:block!important;width:100%!important;height:100%!important;min-height:0!important;outline:none!important}
+.hero-art:before{z-index:3!important;pointer-events:none!important}
+.hero-art .dressform-controls{z-index:9!important;bottom:24px!important}
+.dressform-controls{z-index:9!important}
+.workspace-dressform{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.workspace-dressform canvas{display:block!important;width:100%!important;height:100%!important;min-height:0!important}
+.workspace-dressform:focus-within{outline:1px solid #d6aeb5;outline-offset:-1px}
+#loginDressform{touch-action:none!important}
+#loginDressform canvas{display:block!important;width:100%!important;height:100%!important;min-height:0!important}
+@media(max-width:650px){
+  .hero-art .dressform-controls{bottom:12px!important;left:8px!important;right:8px!important}
+  .finish-switch{flex-wrap:wrap!important}
+  .dressform-controls .finish-switch button{min-height:29px!important;padding:5px 7px!important}
+}
