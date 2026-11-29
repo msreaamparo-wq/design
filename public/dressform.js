@@ -26,7 +26,7 @@ async function bootDressform(host) {
     if (!host.isConnected) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#512a34");
+    scene.background = new THREE.Color("#111316");
     scene.fog = new THREE.Fog("#512a34", 8, 18);
 
     const camera = new THREE.PerspectiveCamera(32, 1, .1, 60);
@@ -51,30 +51,30 @@ async function bootDressform(host) {
     canvas.setAttribute("aria-label", "Interactive 3D fashion mannequin. Drag to rotate, pinch to zoom, or use the controls and arrow keys.");
     canvas.style.touchAction = "pan-y pinch-zoom";
 
-    scene.add(new THREE.HemisphereLight(0xffe9e4, 0x3b2028, 1.65));
-    const key = new THREE.DirectionalLight(0xfff0e8, 3.25);
+    scene.add(new THREE.HemisphereLight(0xffe9e4, 0x262a30, 1.65));
+    const key = new THREE.DirectionalLight(0xf2f3f5, 3.25);
     key.position.set(3.5, 6, 5);
     key.castShadow = true;
     key.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024);
     key.shadow.camera.left = -4; key.shadow.camera.right = 4;
     key.shadow.camera.top = 5; key.shadow.camera.bottom = -5;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xe6aeb8, 3.1);
+    const rim = new THREE.DirectionalLight(0xaeb7c2, 3.1);
     rim.position.set(-4, 3, -4); scene.add(rim);
-    const fill = new THREE.PointLight(0xffd8d1, 1.25, 12);
+    const fill = new THREE.PointLight(0xd7dce2, 1.25, 12);
     fill.position.set(2, 1, 5); scene.add(fill);
-    const top = new THREE.SpotLight(0xffeee8, 72, 16, Math.PI / 5, .65, 1.4);
+    const top = new THREE.SpotLight(0xf4f5f7, 72, 16, Math.PI / 5, .65, 1.4);
     top.position.set(0, 6, 1); top.castShadow = !mobile; scene.add(top);
 
     const stage = new THREE.Group();
     scene.add(stage);
     const mannequin = new THREE.Group();
     stage.add(mannequin);
-    const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xd9c8bd, roughness: .48, metalness: .04, clearcoat: .22 });
-    const metal = new THREE.MeshStandardMaterial({ color: 0x9a6b64, metalness: .72, roughness: .3 });
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xc7c9cc, roughness: .3, metalness: .2, clearcoat: .42 });
+    const metal = new THREE.MeshStandardMaterial({ color: 0xaeb3bb, metalness: .86, roughness: .2 });
     const garment = new THREE.MeshPhysicalMaterial({
-      color: 0x873f50, roughness: .3, metalness: .08, clearcoat: .72,
-      clearcoatRoughness: .22, sheen: 1, sheenColor: new THREE.Color(0xe9b9bd),
+      color: 0xaeb3bb, roughness: .26, metalness: .28, clearcoat: .82,
+      clearcoatRoughness: .22, sheen: 1, sheenColor: new THREE.Color(0xf0f2f4),
       side: THREE.DoubleSide
     });
     const garmentMeshes = [];
@@ -174,31 +174,24 @@ async function bootDressform(host) {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,1.05,32),metal);
     pole.position.y=-1.82; mannequin.add(pole);
     const base = new THREE.Mesh(new THREE.CylinderGeometry(.58,.68,.14,80),
-      new THREE.MeshStandardMaterial({color:0x492630,metalness:.68,roughness:.3}));
+      new THREE.MeshStandardMaterial({color:0x343a42,metalness:.68,roughness:.3}));
     base.position.y=-2.43; base.castShadow=true; mannequin.add(base);
 
     const floor = new THREE.Mesh(new THREE.CircleGeometry(7,96),
-      new THREE.MeshStandardMaterial({color:0x603b42,roughness:.38,metalness:.16}));
+      new THREE.MeshStandardMaterial({color:0x171a1f,roughness:.38,metalness:.16}));
     floor.rotation.x=-Math.PI/2; floor.position.y=-2.52; floor.receiveShadow=true; scene.add(floor);
 
-    const frameMaterial = new THREE.MeshStandardMaterial({color:0xb1847e,metalness:.7,roughness:.28});
-    const frame = new THREE.Group();
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(.035,5.3,.035),frameMaterial);
-    rail.position.set(-2.05,.1,-.9); frame.add(rail);
-    const topRail = new THREE.Mesh(new THREE.BoxGeometry(4.15,.035,.035),frameMaterial);
-    topRail.position.set(0,2.75,-.9); frame.add(topRail);
-    scene.add(frame);
 
     host.parentElement?.querySelectorAll(":scope > .dressform-controls").forEach(node => node.remove());
     const controls = document.createElement("div");
     controls.className = "dressform-controls";
-    controls.innerHTML = '<div class="finish-switch" role="group" aria-label="Garment finish"><span>FABRIC</span><button type="button" data-finish="oxblood" aria-pressed="true">Oxblood</button><button type="button" data-finish="ivory" aria-pressed="false">Ivory</button><button type="button" data-finish="rose" aria-pressed="false">Dusty rose</button></div><div class="view-switch" role="group" aria-label="Mannequin view controls"><button type="button" data-view="left" aria-label="Rotate left">←</button><button type="button" data-view="right" aria-label="Rotate right">→</button><button type="button" data-view="in" aria-label="Zoom in">+</button><button type="button" data-view="out" aria-label="Zoom out">−</button><button type="button" data-view="reset" aria-label="Reset view">0</button></div>';
+    controls.innerHTML = '<div class="finish-switch" role="group" aria-label="Garment finish"><span>FABRIC</span><button type="button" data-finish="silver" aria-pressed="true">Silver</button><button type="button" data-finish="ivory" aria-pressed="false">Ivory</button><button type="button" data-finish="graphite" aria-pressed="false">Graphite</button></div><div class="view-switch" role="group" aria-label="Mannequin view controls"><button type="button" data-view="left" aria-label="Rotate left">←</button><button type="button" data-view="right" aria-label="Rotate right">→</button><button type="button" data-view="in" aria-label="Zoom in">+</button><button type="button" data-view="out" aria-label="Zoom out">−</button><button type="button" data-view="reset" aria-label="Reset view">0</button></div>';
     host.parentElement?.append(controls);
 
     const finishes = {
-      oxblood: { color: 0x873f50, sheen: 0xe9b9bd, metalness: .08 },
+      silver: { color: 0xaeb3bb, sheen: 0xf0f2f4, metalness: .28 },
       ivory: { color: 0xe9ded3, sheen: 0xfff5e9, metalness: .04 },
-      rose: { color: 0xc18e98, sheen: 0xf2d5d5, metalness: .03 }
+      graphite: { color: 0x565d67, sheen: 0xb9c0ca, metalness: .22 }
     };
     controls.querySelectorAll("[data-finish]").forEach(button => button.addEventListener("click", () => {
       const finish = finishes[button.dataset.finish];
