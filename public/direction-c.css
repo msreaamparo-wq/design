@@ -184,7 +184,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* 3D atelier stage — keep the canvas clear, tactile and responsive */
 .hero-art{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-#dressform{position:absolute!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;cursor:grab!important;touch-action:none!important}
+#dressform{position:absolute!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;cursor:grab!important;touch-action:pan-y pinch-zoom!important}
 #dressform:active{cursor:grabbing!important}
 #dressform canvas{display:block!important;width:100%!important;height:100%!important;min-height:0!important;outline:none!important}
 .hero-art:before{z-index:3!important;pointer-events:none!important}

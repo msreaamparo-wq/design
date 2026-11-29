@@ -49,7 +49,7 @@ async function bootDressform(host) {
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "application");
     canvas.setAttribute("aria-label", "Interactive 3D fashion mannequin. Drag to rotate, pinch to zoom, or use the controls and arrow keys.");
-    canvas.style.touchAction = "none";
+    canvas.style.touchAction = "pan-y pinch-zoom";
 
     scene.add(new THREE.HemisphereLight(0xffe9e4, 0x3b2028, 1.65));
     const key = new THREE.DirectionalLight(0xfff0e8, 3.25);
