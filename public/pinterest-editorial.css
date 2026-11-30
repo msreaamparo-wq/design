@@ -149,4 +149,37 @@ footer{padding:42px 6%!important;display:flex!important;align-items:center!impor
 .photo-caption{color:#fff!important;text-shadow:0 2px 14px #24152c55}
 @media(max-width:800px){.hero{background:linear-gradient(160deg,#fbf8ff,#eee2f8)!important}}
 
+/* Refined atelier workspace navigation */
+.app-shell{background:#fbf9fd!important}
+.app-top{background:#fff!important;border-bottom:1px solid #eee6f4!important}
+.app-sidebar{width:252px!important;flex:0 0 252px!important;padding:28px 16px 20px!important;background:#f7f2fb!important;border-right:1px solid #ece3f3!important;display:flex!important;flex-direction:column!important;gap:6px!important}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:0 12px 26px;margin-bottom:10px;color:#503967;font-size:12px;font-weight:800;letter-spacing:1.7px}
+.sidebar-brand small{display:block;margin-top:3px;color:#a18cad;font-size:8px;letter-spacing:2px;font-weight:700}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e9dcf4;color:#79539b;font:italic 22px Georgia}
+.app-sidebar .sidebar-label{padding:10px 13px 8px;color:#a394b0;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.app-sidebar .side-link{width:100%;min-height:46px;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:0 13px!important;margin:0!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#71617f!important;text-align:left!important;font:500 12px/1.2 'Manrope',sans-serif!important;letter-spacing:.01em!important;transition:background .18s ease,color .18s ease,border-color .18s ease!important}
+.app-sidebar .side-link .nav-icon{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;color:#9279a7}
+.app-sidebar .side-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.app-sidebar .side-link .nav-label{display:block!important;font-size:12px!important;white-space:nowrap}
+.app-sidebar .side-link:hover{background:#efe7f6!important;color:#5f4378!important}
+.app-sidebar .side-link.active{background:#e9def3!important;border-color:#e2d4ee!important;color:#654581!important;font-weight:700!important;box-shadow:inset 3px 0 #9872b9!important}
+.app-sidebar .side-link.active .nav-icon{color:#8059a0}
+.app-sidebar .sidebar-bottom{margin-top:auto!important;padding-top:24px;border-top:1px solid #e9e0ef}
+.workspace{background:#fbf9fd!important}
+@media(max-width:800px){
+ .app-sidebar{width:76px!important;flex:0 0 76px!important;padding:22px 9px 14px!important;align-items:center!important}
+ .sidebar-brand{padding:0 0 22px!important;margin:0!important}
+ .sidebar-brand>span:last-child,.app-sidebar .sidebar-label,.app-sidebar .nav-label{display:none!important}
+ .app-sidebar .side-link{width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;justify-content:center!important;gap:0!important}
+ .app-sidebar .side-link .nav-icon{width:20px;height:20px;flex-basis:20px}
+ .app-sidebar .sidebar-bottom{width:100%;display:flex;justify-content:center;padding-top:16px}
+}
+@media(max-width:480px){
+ .app-top{padding-inline:12px!important}
+ .app-top .back-home span{display:none}
+ .app-sidebar{width:62px!important;flex-basis:62px!important;padding-inline:6px!important}
+ .app-sidebar .side-link{width:44px!important;height:44px!important;min-height:44px!important}
+ .workspace{min-width:0!important;padding:20px 14px!important}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
