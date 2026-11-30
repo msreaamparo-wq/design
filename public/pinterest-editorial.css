@@ -182,4 +182,21 @@ footer{padding:42px 6%!important;display:flex!important;align-items:center!impor
  .workspace{min-width:0!important;padding:20px 14px!important}
 }
 
+/* Keep complete fashion photos visible instead of cropping their edges */
+.hero-fashion-photo,.editorial-photo,.feature-photo,.tryon-art img,
+.section-image img,.item-card img,.design-result img{
+ object-fit:contain!important;
+ object-position:center center!important;
+}
+.hero-art.photo-art,.section-image,.feature-card-art,.tryon-art,.item-card img{
+ background:#f1eaf7!important;
+}
+.hero-fashion-photo{inset:0!important;width:100%!important;height:100%!important}
+.editorial-photo{min-height:0!important}
+.item-card img{height:220px!important;padding:8px!important}
+.feature-photo,.tryon-art img{padding:10px!important}
+@media(max-width:650px){
+ .item-card img{height:165px!important}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
